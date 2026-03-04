@@ -1,0 +1,43 @@
+{
+  "name": "warehouse-order-cap",
+  "version": "1.0.0",
+  "description": "SAP CAP application for EWM Warehouse Order Management",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@sap/cds": "^8",
+    "@sap/cds-dk": "^8",
+    "express": "^4",
+    "@sap/hana-client": "^2",
+    "hdb": "^0.19"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^1",
+    "axios": "^1"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "dev": "cds watch",
+    "build": "cds build --production && mbt build",
+    "test": "echo 'No tests defined' && exit 0"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db.sqlite"
+        }
+      }
+    },
+    "server": {
+      "cors": {
+        "allowedOrigins": ["*"]
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ]
+}

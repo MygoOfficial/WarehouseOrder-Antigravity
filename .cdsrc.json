@@ -1,0 +1,52 @@
+{
+    "requires": {
+        "db": {
+            "kind": "sqlite",
+            "credentials": {
+                "url": ":memory:"
+            }
+        }
+    },
+    "server": {
+        "port": 4004
+    },
+    "features": {
+        "fetch_csrf": true,
+        "odata_new_parser": true
+    },
+    "build": {
+        "tasks": [
+            {
+                "for": "hana",
+                "src": "db",
+                "options": {
+                    "model": [
+                        "db",
+                        "srv"
+                    ]
+                }
+            },
+            {
+                "for": "node-cf",
+                "src": "srv",
+                "options": {
+                    "model": [
+                        "db",
+                        "srv"
+                    ]
+                }
+            },
+            {
+                "for": "fiori",
+                "src": "app",
+                "options": {
+                    "model": [
+                        "db",
+                        "srv",
+                        "app"
+                    ]
+                }
+            }
+        ]
+    }
+}

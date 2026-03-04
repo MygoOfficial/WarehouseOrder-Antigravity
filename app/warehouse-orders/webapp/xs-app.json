@@ -1,0 +1,23 @@
+{
+    "authenticationMethod": "route",
+    "welcomeFile": "/index.html",
+    "logout": {
+        "logoutEndpoint": "/do/logout",
+        "logoutPage": "/do/logout"
+    },
+    "routes": [
+        {
+            "source": "^/odata/v4/warehouseorder/(.*)$",
+            "target": "/odata/v4/warehouseorder/$1",
+            "destination": "warehouseorder-srv",
+            "csrfProtection": true,
+            "authenticationType": "xsuaa"
+        },
+        {
+            "source": "^/(.*)$",
+            "target": "$1",
+            "service": "html5-apps-repo-rt",
+            "authenticationType": "xsuaa"
+        }
+    ]
+}

@@ -1,0 +1,57 @@
+{
+    "xsappname": "warehouseorder-mgmt",
+    "tenant-mode": "dedicated",
+    "description": "Warehouse Order Management Security",
+    "scopes": [
+        {
+            "name": "$XSAPPNAME.Read",
+            "description": "Read access to Warehouse Orders"
+        },
+        {
+            "name": "$XSAPPNAME.Write",
+            "description": "Write access to Warehouse Orders (assign/unassign resource, set in-process)"
+        },
+        {
+            "name": "$XSAPPNAME.Admin",
+            "description": "Admin access to Warehouse Orders"
+        }
+    ],
+    "attributes": [],
+    "role-templates": [
+        {
+            "name": "WarehouseOrderViewer",
+            "description": "View Warehouse Orders",
+            "scope-references": [
+                "$XSAPPNAME.Read"
+            ],
+            "attribute-references": []
+        },
+        {
+            "name": "WarehouseOrderProcessor",
+            "description": "Process Warehouse Orders (Assign/Unassign/Set In-Process)",
+            "scope-references": [
+                "$XSAPPNAME.Read",
+                "$XSAPPNAME.Write"
+            ],
+            "attribute-references": []
+        },
+        {
+            "name": "WarehouseOrderAdmin",
+            "description": "Full administration of Warehouse Orders",
+            "scope-references": [
+                "$XSAPPNAME.Read",
+                "$XSAPPNAME.Write",
+                "$XSAPPNAME.Admin"
+            ],
+            "attribute-references": []
+        }
+    ],
+    "oauth2-configuration": {
+        "token-validity": 43200,
+        "refresh-token-validity": 2592000,
+        "redirect-uris": [
+            "https://*.hana.ondemand.com/**",
+            "https://*.cfapps.*.hana.ondemand.com/**"
+        ]
+    }
+}

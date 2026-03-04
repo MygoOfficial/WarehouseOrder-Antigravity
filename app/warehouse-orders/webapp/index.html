@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warehouse Order Management</title>
+
+    <script>
+        window["sap-ushell-config"] = {
+            defaultRenderer: "fiori2",
+            bootstrapPlugins: {
+                "RuntimeAuthoringPlugin": {
+                    component: "sap.ushell.plugins.rta",
+                    config: {
+                        validateAppVersion: false
+                    }
+                }
+            },
+            renderers: {
+                fiori2: {
+                    componentData: {
+                        config: {
+                            search: "hidden",
+                            enablePersonalization: true,
+                            enableTagFiltering: false,
+                            enableSearch: false,
+                            enableHideGroups: false,
+                            enableTilesOpacity: false,
+                            enableLockedGroupsCompactLayout: true,
+                            enableTileActionsIcon: false,
+                            enableNotificationsUI: false,
+                            enableRecentActivity: true,
+                            userProfileImage: "disabled"
+                        }
+                    }
+                }
+            },
+            services: {
+                EndUserFeedback: { adapter: { config: { enabled: false } } },
+                SmartNavigation: { config: { enabled: false } }
+            },
+            applications: {
+                "warehouse-orders": {
+                    title: "Warehouse Orders",
+                    description: "Manage EWM Warehouse Orders",
+                    additionalInformation: "SAPUI5.Component=com.warehouse.ewm.orders",
+                    applicationType: "URL",
+                    url: "./webapp",
+                    navigationMode: "embedded"
+                }
+            }
+        };
+    </script>
+
+    <!-- SAP Fiori Launchpad Sandbox for local development -->
+    <script
+        id="sap-ui-bootstrap"
+        src="https://sapui5.hana.ondemand.com/resources/sap-ui-core.js"
+        data-sap-ui-libs="sap.m,sap.f,sap.suite.ui.commons"
+        data-sap-ui-theme="sap_fiori_3"
+        data-sap-ui-frameOptions="allow"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-onInit="module:sap/ushell/bootstrap/sandbox"
+        data-sap-ui-resourceRoots='{
+            "com.warehouse.ewm.orders": "./"
+        }'
+    ></script>
+</head>
+<body class="sapUiBody" id="content"></body>
+</html>
